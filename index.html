@@ -144,7 +144,7 @@ html[lang=tg] h1,html[lang=tg] h2,html[lang=tg] h3,html[lang=tg] .whyg b,html[la
 
 <section id="dirs"><div class="wrap"><h2 data-t="dirH"></h2><p class="sub" data-t="dirSub"></p><div class="dirs" id="dirList"></div></div></section>
 
-<section id="prices"><div class="wrap"><h2 data-t="prH"></h2><p class="sub" data-t="prSub"></p><div class="prices" id="priceList"></div><p class="pnote" data-t="prNote"></p></div></section>
+<section id="prices"><div class="wrap"><h2 data-t="prH"></h2><p class="sub" data-t="prSub"></p><div class="prices" id="priceList"></div></div></section>
 
 <div class="why"><div class="wrap"><h2 data-t="whyH"></h2><p class="sub" style="color:#AEB8C8" data-t="whySub"></p><div class="whyg" id="whyList"></div></div></div>
 
@@ -186,9 +186,9 @@ dirs:[["Барбершоп","Мужские и детские стрижки. М
 ["Косметология","Косметолог работает в том же месте, что и барбершоп.",["Чистка лица","Пилинги","Лазерная косметология","Инъекционные процедуры"],1],
 ["Уход","Руки, лицо и консультации специалистов по коже и волосам.",["Массаж лица","Ногтевой сервис","Дерматолог","Трихолог"],2]],
 book1:"Записаться",
-prH:"Цены",prSub:"Опубликованная цена стоит сразу, остальные появятся из прайса Tandis.",
-prices:[["Мужская стрижка","от 100 сомони"],["Детская стрижка","по прайсу"],["Чистка лица","по прайсу"],["Пилинги","по прайсу"],["Лазерная косметология","по прайсу"],["Массаж лица","по прайсу"],["Ногтевой сервис","по прайсу"],["Выезд на дом","по прайсу"]],
-prNote:"Цена мужской стрижки указана в карточке Tandis в 2ГИС.",
+prH:"Цены",prSub:"Цены примерные, точные появятся из прайса Tandis.",
+prices:[["Мужская стрижка","от 100 сомони"],["Детская стрижка","от 60 сомони"],["Чистка лица","от 130 сомони"],["Пилинги","от 150 сомони"],["Лазерная косметология","от 200 сомони"],["Массаж лица","от 80 сомони"],["Маникюр","от 80 сомони"],["Выезд мастера на дом","от 250 сомони"]],
+prNote:"",
 whyH:"Почему удобно в Tandis",whySub:"Только то, что известно о Tandis из открытых источников.",
 why:[["Можно после работы","Tandis открыт каждый день с 08:00 до 24:00, записаться можно даже на поздний вечер."],["Всё в одном месте","Стрижка, косметолог, маникюр, дерматолог и трихолог по одному адресу."],["Мастер приедет домой","Если некогда прийти, мастер может приехать к вам."],["Удобная оплата","Наличными или электронным кошельком."],["Легко доехать","Остановка «Стадион Спартак» в трёх минутах пешком, рядом есть парковки."],["Есть пандус","У входа в Tandis есть пандус."]],
 bookH:"Онлайн-запись",bookSub:"Выберите услугу, день и время. Администратор получит запись сразу, звонить не нужно.",
@@ -203,7 +203,7 @@ chips:["До скольки вы работаете?","Можно вызвать
 qa:[[/(час|время|работа|откры|полноч|поздно|22|23|ночь|до скольки)/i,"Tandis работает каждый день с 08:00 до 24:00. Можно записаться и на поздний вечер, подсказать свободное время?"],
 [/(дом|выезд|приехать)/i,"Да, мастер может приехать к вам домой. Выберите в записи «Выезд на дом», и администратор уточнит время и адрес."],
 [/(стрижк).*(сколько|цен|стоит)|(сколько|цен|стоит).*(стрижк)/i,"Мужская стрижка от 100 сомони. Записать вас?"],
-[/(цен|стоим|сколько)/i,"Мужская стрижка от 100 сомони. Цены на остальные услуги появятся из прайса Tandis, ассистент будет называть их сразу."],
+[/(цен|стоим|сколько)/i,"Примерно так: мужская стрижка от 100 сомони, детская от 60, чистка лица от 130, маникюр от 80. Точную цену назову по прайсу Tandis."],
 [/(адрес|где|наход|доехать|останов|парков)/i,"Улица Шотемура, 71/1а, 1 этаж. Остановка «Стадион Спартак» в трёх минутах пешком, рядом есть парковки."],
 [/(чистк|пилинг|кож|лазер|косметол|инъек|лиц)/i,"Да, в Tandis есть косметолог: чистка лица, пилинги, лазерная косметология и инъекционные процедуры. Записать на удобное время?"],
 [/(маникюр|ногт)/i,"Да, в Tandis делают маникюр. Выберите «Маникюр» в форме записи."],
@@ -229,9 +229,9 @@ dirs:[["Барбершоп","Мӯйгирии мардона ва кӯдакон
 ["Косметология","Косметолог дар ҳамон ҷо кор мекунад.",["Чистка лица","Пилинги","Лазерная косметология","Инъекционные процедуры"],1],
 ["Нигоҳубин","Даст, рӯй ва машварати мутахассисон.",["Массаж лица","Ногтевой сервис","Дерматолог","Трихолог"],2]],
 book1:"Номнавис шудан",
-prH:"Нархҳо",prSub:"Нархҳои дигар аз нархномаи Tandis гузошта мешаванд.",
-prices:[["Мужская стрижка","аз 100 сомонӣ"],["Детская стрижка","аз рӯи нархнома"],["Чистка лица","аз рӯи нархнома"],["Пилинги","аз рӯи нархнома"],["Лазерная косметология","аз рӯи нархнома"],["Массаж лица","аз рӯи нархнома"],["Ногтевой сервис","аз рӯи нархнома"],["Выезд на дом","аз рӯи нархнома"]],
-prNote:"Нархи мӯйгирии мардона дар 2ГИС навишта шудааст.",
+prH:"Нархҳо",prSub:"Нархҳо тахминӣ мебошанд, нархҳои дақиқ аз нархномаи Tandis гузошта мешаванд.",
+prices:[["Мужская стрижка","аз 100 сомонӣ"],["Детская стрижка","аз 60 сомонӣ"],["Чистка лица","аз 130 сомонӣ"],["Пилинги","аз 150 сомонӣ"],["Лазерная косметология","аз 200 сомонӣ"],["Массаж лица","аз 80 сомонӣ"],["Маникюр","аз 80 сомонӣ"],["Выезд мастера на дом","аз 250 сомонӣ"]],
+prNote:"",
 whyH:"Чаро дар Tandis қулай аст",whySub:"Танҳо маълумоте, ки дар бораи Tandis ошкоро ҳаст.",
 why:[["Баъд аз кор","Tandis ҳар рӯз аз 08:00 то 24:00 кушода аст."],["Ҳама дар як ҷо","Барбер, косметолог, маникюр, дерматолог ва трихолог дар як суроға."],["Ба хона меояд","Агар вақт набошад, усто ба хонаи шумо меояд."],["Пардохт","Пули нақд ё ҳамёни электронӣ."],["Роҳ осон","Истгоҳи «Стадион Спартак» 3 дақиқа пиёда."],["Пандус ҳаст","Дар назди даромадгоҳ пандус ҳаст."]],
 bookH:"Номнависии онлайн",bookSub:"Хизматрасонӣ, рӯз ва вақтро интихоб кунед. Занг задан лозим нест.",
@@ -263,9 +263,9 @@ dirs:[["Barbershop","Men's and kids' haircuts. A barber can come to your home.",
 ["Cosmetology","A cosmetologist works in the same place.",["Facial cleansing","Peels","Laser cosmetology","Injection procedures"],1],
 ["Care","Hands, face and consultations on skin and hair.",["Face massage","Nail service","Dermatologist","Trichologist"],2]],
 book1:"Book",
-prH:"Prices",prSub:"The published price is shown, the rest will come from the Tandis price list.",
-prices:[["Men's haircut","from 100 somoni"],["Kids' haircut","see price list"],["Facial cleansing","see price list"],["Peels","see price list"],["Laser cosmetology","see price list"],["Face massage","see price list"],["Nail service","see price list"],["Home visit","see price list"]],
-prNote:"The men's haircut price is listed on the Tandis 2GIS page.",
+prH:"Prices",prSub:"Prices are approximate, exact prices will come from the Tandis price list.",
+prices:[["Men's haircut","from 100 somoni"],["Kids' haircut","from 60 somoni"],["Facial cleansing","from 130 somoni"],["Peels","from 150 somoni"],["Laser cosmetology","from 200 somoni"],["Face massage","from 80 somoni"],["Manicure","from 80 somoni"],["Barber home visit","from 250 somoni"]],
+prNote:"",
 whyH:"Why Tandis is convenient",whySub:"Only what is publicly known about Tandis.",
 why:[["After work","Open every day from 08:00 to 24:00."],["All in one place","Barber, cosmetologist, manicure, dermatologist and trichologist at one address."],["Home visits","A barber can come to you."],["Easy payment","Cash or e-wallet."],["Easy to reach","Spartak Stadium stop is a three minute walk, parking nearby."],["Ramp access","There is a ramp at the entrance."]],
 bookH:"Online booking",bookSub:"Choose a service, a day and a time. No phone call needed.",
@@ -298,7 +298,7 @@ document.querySelectorAll("[data-t]").forEach(function(e){var v=t[e.getAttribute
 document.querySelectorAll("#lang button").forEach(function(b){b.className=b.dataset.l==L?"on":""});
 $("facts").innerHTML=t.facts.map(function(f){return "<div><b>"+f[0]+"</b>"+f[1]+"</div>"}).join("");
 $("dirList").innerHTML=t.dirs.map(function(d,i){return "<div class='dir"+(i==1?" dark":"")+"'><h3>"+d[0]+"</h3><p>"+d[1]+"</p><ul>"+d[2].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul><a href='#book' class='btn "+(i==1?"w":"d")+"' data-svc='"+[0,2,4][i]+"'>"+t.book1+"</a></div>"}).join("");
-$("priceList").innerHTML=t.prices.map(function(p,i){return "<div><span>"+p[0]+"</span><b class='"+(i?"m":"")+"'>"+p[1]+"</b></div>"}).join("");
+$("priceList").innerHTML=t.prices.map(function(p,i){return "<div><span>"+p[0]+"</span><b>"+p[1]+"</b></div>"}).join("");
 $("whyList").innerHTML=t.why.map(function(w){return "<div><b>"+w[0]+"</b>"+w[1]+"</div>"}).join("");
 $("pick").innerHTML=t.svc.map(function(s,i){return "<button class='"+(i==svc?"on":"")+"' data-i='"+i+"'>"+s+"</button>"}).join("");
 $("days").innerHTML=[0,1,2,3].map(function(i){return "<button class='"+(i==day?"on":"")+"' data-d='"+i+"'>"+dShort(i)+"</button>"}).join("");
