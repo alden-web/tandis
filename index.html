@@ -57,7 +57,7 @@ h2{font-family:Prata,serif;font-weight:400;font-size:44px;line-height:1.1;margin
 .whyg{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .whyg div{padding:26px 28px 26px 0;border-top:1px solid #2A3A55;font-size:15px;line-height:1.55;color:#AEB8C8}
 .whyg b{display:block;font-family:Prata,serif;font-weight:400;font-size:24px;color:#fff;margin-bottom:8px}
-.bookg{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.bookg{max-width:760px}
 .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
 .lbl{font-size:13px;font-weight:700;color:var(--red);margin:0 0 10px}
 .pick,.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -137,7 +137,7 @@ html[lang=tg] h1,html[lang=tg] h2,html[lang=tg] h3,html[lang=tg] .whyg b,html[la
 </div></header>
 <div class="hero"><div class="wrap"><div>
 <h1 data-t="h1"></h1><p data-t="lead"></p>
-<div class="acts"><a href="#book" class="btn r" data-t="cta2"></a><a href="#ai" class="btn o" data-t="askAi"></a></div></div>
+<div class="acts"><a href="#book" class="btn r" data-t="cta2"></a><button class="btn o" id="askBtn" data-t="askAi"></button></div></div>
 <div class="clock"><b>08</b><b>24</b><span data-t="hours"></span></div></div></div>
 <div class="facts"><div class="wrap" id="facts"></div></div>
 <div class="pole"></div></div>
@@ -155,8 +155,7 @@ html[lang=tg] h1,html[lang=tg] h2,html[lang=tg] h3,html[lang=tg] .whyg b,html[la
 <p class="lbl" id="s3"></p><div class="slots" id="slots"></div>
 <p class="lbl" data-t="s4"></p><div class="fields"><input id="nm"><input id="ph" inputmode="tel"></div>
 <button class="btn d" id="go" data-t="go"></button><div class="done" id="done"></div></div>
-<div class="ai" id="ai"><h3 data-t="aiH"></h3><p class="s" data-t="aiSub"></p><div class="chat" id="chat"></div><div class="chips" id="chips"></div>
-<div class="ask"><input id="inp"><button id="send" aria-label="send">&#10148;</button></div></div></div></div></section>
+</div></div></section>
 
 <section id="rev"><div class="wrap"><div class="rev"><div class="score">5<small data-t="score"></small></div>
 <blockquote><p>«Всё на высшем уровне»</p><span data-t="revSrc"></span></blockquote></div></div></section>
@@ -306,12 +305,11 @@ $("days").innerHTML=[0,1,2,3].map(function(i){return "<button class='"+(i==day?"
 $("s3").textContent=t.free+dFull(day);
 var now=new Date(),h=now.getHours()+now.getMinutes()/60;
 $("slots").innerHTML=times.map(function(s,i){var hh=+s.slice(0,2)+(+s.slice(3))/60,off=busy[day%3].indexOf(i)>=0||(day==0&&hh<=h+.5);return "<button "+(off?"disabled ":"")+"class='"+(i==slot&&!off?"on":"")+"' data-s='"+i+"'>"+s+"</button>"}).join("");
-$("nm").placeholder=t.nm;$("ph").placeholder=t.ph;$("inp").placeholder=t.ph2;
-$("chips").innerHTML=t.chips.map(function(c){return "<button>"+c+"</button>"}).join("");
+$("nm").placeholder=t.nm;$("ph").placeholder=t.ph;
 $("faqList").innerHTML=t.faq.map(function(f,i){return "<details"+(i==0?" open":"")+"><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("");
 $("rows").innerHTML=t.rows.map(function(r){return "<div class='row'><span>"+r[0]+"</span>"+r[1]+"</div>"}).join("");
-["chat","chat2"].forEach(function(id){if($(id).dataset.l!=L){$(id).innerHTML="<div class='a'>"+t.hello+"</div>";$(id).dataset.l=L}});
-$("chips2").innerHTML=$("chips").innerHTML;$("inp2").placeholder=t.ph2}
+["chat2"].forEach(function(id){if($(id).dataset.l!=L){$(id).innerHTML="<div class='a'>"+t.hello+"</div>";$(id).dataset.l=L}});
+$("chips2").innerHTML=t.chips.map(function(c){return "<button>"+c+"</button>"}).join("");$("inp2").placeholder=t.ph2}
 document.addEventListener("click",function(e){var x=e.target.closest("button,a");if(!x)return;
 if(x.dataset.l){L=x.dataset.l;$("done").style.display="none";render()}
 else if(x.dataset.svc){svc=+x.dataset.svc;render()}
@@ -324,9 +322,9 @@ else if(x.parentNode.id=="chips"){ask(x.textContent,"chat","inp")}
 else if(x.parentNode.id=="chips2"){ask(x.textContent,"chat2","inp2")}
 else if(x.id=="send"){ask($("inp").value,"chat","inp")}
 else if(x.id=="send2"){ask($("inp2").value,"chat2","inp2")}
+else if(x.id=="askBtn"){$("pop").classList.add("open");$("inp2").focus()}
 else if(x.id=="fab"){$("pop").classList.toggle("open");if($("pop").classList.contains("open"))$("inp2").focus()}
 else if(x.id=="close"){$("pop").classList.remove("open")}});
-$("inp").addEventListener("keydown",function(e){if(e.key=="Enter")ask(this.value,"chat","inp")});
 $("inp2").addEventListener("keydown",function(e){if(e.key=="Enter")ask(this.value,"chat2","inp2")});
 function ask(q,cid,iid){q=(q||"").trim();if(!q)return;var t=T[L],c=$(cid);c.insertAdjacentHTML("beforeend","<div class='q'>"+esc(q)+"</div>");$(iid).value="";
 var a=t.fallback;for(var i=0;i<t.qa.length;i++){if(t.qa[i][0].test(q)){a=t.qa[i][1];break}}
