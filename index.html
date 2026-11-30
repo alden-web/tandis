@@ -134,13 +134,13 @@ footer .logo{font-size:20px;color:#fff}
 .ok p{color:var(--mute);line-height:1.6;margin:0 0 8px}
 .fab{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--red);color:#fff;border-radius:999px;padding:15px 22px 15px 18px;font-weight:600;font-size:15px;box-shadow:0 10px 28px rgba(14,26,43,.3)}
 .fab i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
-.pop{position:fixed;right:22px;bottom:92px;z-index:31;width:380px;max-width:calc(100vw - 24px);background:var(--ink);color:#E3E8EF;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(8,17,30,.45);display:none}
-.pop.open{display:block}
+.pop{position:fixed;right:22px;bottom:92px;z-index:31;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 110px);background:var(--ink);color:#E3E8EF;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(8,17,30,.45);display:none;flex-direction:column}
+.pop.open{display:flex}
 .pop .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .pop .ph b{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;font-size:22px;color:#fff}
 .pop .ph button{border:0;background:none;color:#AEB8C8;font-size:28px;line-height:1;cursor:pointer}
 .pop .note{font-size:12px;color:#8C99AD;margin:0 0 12px}
-.chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.chat{flex:1 1 300px;min-height:120px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
 .q{align-self:flex-end;max-width:85%;background:#fff;color:var(--ink);border-radius:12px 12px 3px 12px;padding:10px 13px;font-size:14px;line-height:1.4}
 .a{align-self:flex-start;max-width:90%;background:var(--mid);border-radius:12px 12px 12px 3px;padding:10px 13px;font-size:14px;line-height:1.5}
 .a button{margin-top:8px;border:0;border-radius:6px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:8px 12px;cursor:pointer}
@@ -158,8 +158,9 @@ section{padding-top:64px}h2{font-size:36px}.svc,.home .wrap,.contact,.rev{grid-t
 .item{grid-template-columns:1fr auto}.item button{grid-column:1/-1;justify-self:start}
 .home{margin-top:64px}.home .wrap{gap:0}.home .txt{padding:56px 0 30px}.home .pic{min-height:260px;margin:0 -18px}
 .why{grid-template-columns:1fr 1fr}.why div{padding:20px 16px}.why b{font-size:21px}.rev{padding:28px}.rev blockquote p{font-size:26px}.map{min-height:320px}
-.opts{grid-template-columns:1fr}.times{grid-template-columns:repeat(4,1fr)}.fab{right:14px;bottom:14px;padding:13px 18px 13px 15px}.pop{right:12px;bottom:80px}
+.opts{grid-template-columns:1fr}.times{grid-template-columns:repeat(4,1fr)}.fab{right:14px;bottom:14px;padding:13px 18px 13px 15px}.pop{right:12px;bottom:76px;max-height:calc(100vh - 90px)}
 footer .wrap>div:last-child{text-align:left!important}}
+@media(max-height:640px){.pop .note{display:none}.chips button:nth-child(n+3){display:none}}
 </style>
 </head>
 <body>
