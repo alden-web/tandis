@@ -1,0 +1,167 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tandis — демо-сайт</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Prata;src:url(Prata.ttf)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,Arial,sans-serif;color:#0F1B2D;background:#F3F4F6;-webkit-font-smoothing:antialiased}
+.demo{background:#0A1322;color:#AEB8C8;font-size:12px;text-align:center;padding:8px 14px;line-height:1.35}
+.top{background:#0F1B2D;color:#fff}
+header{display:flex;align-items:center;gap:26px;padding:20px 56px}
+.logo{font-family:Prata,serif;font-size:28px;letter-spacing:.14em;line-height:1;display:flex;align-items:center;gap:12px}
+.logo i{display:inline-block;width:26px;height:3px;background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 8px)}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500;color:#C9D1DD}
+.lang{font-size:12px;font-weight:700;display:flex;gap:6px;color:#6F7D93}.lang b.on{color:#fff}
+a{color:inherit;text-decoration:none}nav a:hover{color:#fff}.btn{cursor:pointer;background:#fff;color:#0F1B2D;padding:13px 24px;font-size:14px;font-weight:700;display:inline-block;border-radius:4px}
+.btn.red{background:#C8372D;color:#fff}
+.hero{display:flex;gap:40px;align-items:center;padding:30px 56px 60px}
+.hero .t{flex:1}
+.hero h1{font-family:Prata,serif;font-weight:400;font-size:54px;line-height:1.08;margin:0}
+.hero p{font-size:17px;line-height:1.55;color:#C9D1DD;max-width:450px;margin:20px 0 28px}
+.clock{width:360px;text-align:right}
+.clock b{display:block;font-family:Prata,serif;font-weight:400;font-size:150px;line-height:.9;letter-spacing:-.02em}
+.clock b+b{color:#C8372D}
+.clock span{display:block;font-size:14px;color:#AEB8C8;margin-top:16px}
+.pole{height:10px;background:repeating-linear-gradient(-45deg,#C8372D 0 14px,#fff 14px 28px,#2C5AA0 28px 42px,#fff 42px 56px)}
+section{padding:46px 56px 14px}
+h2{font-family:Prata,serif;font-weight:400;font-size:36px;margin:0 0 8px}
+.sub{font-size:14px;color:#4E5A6C;margin:0 0 20px;line-height:1.5}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:44px}
+.cols h3{font-size:13px;font-weight:700;color:#C8372D;margin:0 0 6px}
+.cols div p{margin:0;padding:12px 0;border-bottom:1px solid #D9DDE3;font-size:15px}
+.book{display:flex;gap:40px;align-items:flex-start}
+.book .l{flex:1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pick b{font-weight:600;font-size:14px;padding:11px 16px;border-radius:4px;background:#fff;border:1px solid #D1D6DE}
+.pick b.on{background:#0F1B2D;border-color:#0F1B2D;color:#fff}
+.day{font-size:13px;color:#2B3647;margin:0 0 10px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.slots span{text-align:center;padding:13px 0;border-radius:4px;background:#fff;border:1px solid #CDD3DC;font-weight:600;font-size:15px}
+.slots span.off{color:#BCC3CE;border-color:#E3E6EB;background:#F3F4F6}
+.slots span.on{background:#C8372D;border-color:#C8372D;color:#fff}
+.go{display:block;text-align:center;background:#0F1B2D;color:#fff;padding:15px;border-radius:4px;font-weight:700;font-size:15px}
+.ai{width:380px;background:#0F1B2D;color:#E3E8EF;border-radius:8px;padding:24px;border-top:6px solid #C8372D}
+.ai h3{font-family:Prata,serif;font-weight:400;font-size:22px;margin:0 0 14px;color:#fff}
+.q{background:#fff;color:#0F1B2D;border-radius:12px 12px 3px 12px;padding:11px 14px;font-size:14px;margin-left:30px;margin-bottom:10px}
+.a{background:#1D2C44;border-radius:12px 12px 12px 3px;padding:11px 14px;font-size:14px;line-height:1.45;margin-right:20px}
+.ai small{display:block;font-size:12px;color:#8C99AD;margin-top:14px;line-height:1.45}
+.contact{display:flex;gap:40px;font-size:15px;line-height:1.6;color:#2B3647;padding-bottom:50px}
+.contact b{color:#0F1B2D}
+@media(max-width:700px){
+header{padding:16px 18px;gap:12px}nav{display:none}.lang{margin-left:auto}header a{color:inherit;text-decoration:none}nav a:hover{color:#fff}.btn{cursor:pointer;display:none}
+.hero{flex-direction:column;align-items:stretch;padding:16px 18px 34px;gap:18px}.hero h1{font-size:38px}.clock{width:auto;text-align:left}.clock b{font-size:84px;display:inline}.clock b+b:before{content:" "}
+section{padding:34px 18px 10px}h2{font-size:30px}.cols{grid-template-columns:1fr;gap:20px}
+.book{flex-direction:column;gap:22px}.ai{width:100%}.contact{flex-direction:column;gap:14px}}
+</style>
+<style>
+.pick b,.slots span:not(.off),.lang b{cursor:pointer}
+.go{cursor:pointer;border:0;width:100%}
+.done{display:none;margin-top:12px;background:#E7F0E9;border:1px solid #B9D3BF;color:#1F4A2A;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.45}
+.chat{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.chat .q,.chat .a{margin-bottom:0}
+.ask{display:flex;gap:8px;margin-top:14px}
+.ask input{flex:1;border:0;border-radius:4px;padding:11px 12px;font:14px Inter,Arial,sans-serif}
+.ask button{border:0;border-radius:4px;background:#C8372D;color:#fff;font-weight:700;padding:0 14px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips b{font-size:12px;font-weight:600;background:#1D2C44;color:#C9D1DD;border-radius:999px;padding:7px 10px;cursor:pointer}
+.days{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.days b{font-size:13px;font-weight:600;padding:9px 12px;border-radius:4px;background:#fff;border:1px solid #D1D6DE;cursor:pointer}
+.days b.on{border-color:#0F1B2D;box-shadow:inset 0 0 0 1px #0F1B2D}
+</style></head><body>
+<div class="demo" data-t="demo"></div>
+<div class="top">
+<header><div class="logo">TANDIS<i></i></div>
+<nav><a href="#svc" data-t="n1"></a><a href="#book" data-t="n2"></a><a href="#ai" data-t="n3"></a><a href="#contacts" data-t="n4"></a></nav>
+<div class="lang"><b data-l="ru">RU</b><b data-l="en">EN</b></div><a href="#book" class="btn" data-t="cta"></a></header>
+<div class="hero"><div class="t">
+<h1 data-t="h1"></h1>
+<p data-t="lead"></p>
+<a href="#book" class="btn red" data-t="cta2"></a></div>
+<div class="clock"><b>08</b><b>24</b><span data-t="hours"></span></div></div>
+<div class="pole"></div></div>
+<section id="svc"><h2 data-t="svcH"></h2><p class="sub" data-t="svcSub"></p>
+<div class="cols" id="cols"></div></section>
+<section id="book"><h2 data-t="bookH"></h2><p class="sub" data-t="bookSub"></p>
+<div class="book"><div class="l">
+<div class="pick" id="pick"></div>
+<div class="days" id="days"></div>
+<p class="day" id="dayLbl"></p>
+<div class="slots" id="slots"></div>
+<button class="go" id="go" data-t="go"></button>
+<div class="done" id="done"></div></div>
+<div class="ai" id="ai"><h3 data-t="aiH"></h3><div class="chat" id="chat"></div>
+<div class="chips" id="chips"></div>
+<div class="ask"><input id="inp"><button id="send">&#10148;</button></div>
+<small data-t="aiNote"></small></div></div></section>
+<section id="contacts"><div class="contact"><div><b data-t="addr1"></b><br><span data-t="addr2"></span></div><div>+992 004 04 60 60<br>Instagram @tandis_tj</div></div></section>
+<script>
+var T={ru:{demo:"Демо-версия сайта для Tandis. Подготовлена студией Alden по открытым данным.",n1:"Услуги",n2:"Запись",n3:"Вопросы",n4:"Контакты",cta:"Записаться",cta2:"Записаться онлайн",
+h1:"Стрижка и&nbsp;уход за&nbsp;кожей. Открыто каждый день до&nbsp;полуночи",lead:"Барбершоп, косметолог и маникюр в одном месте на Шотемура. Выберите услугу и свободное время, запись займёт минуту.",hours:"Ежедневно с 08:00 до 24:00",
+svcH:"Услуги",svcSub:"Цены появятся из прайса Tandis.",bookH:"Запись",bookSub:"Выберите услугу, день и свободное время.",go:"Подтвердить запись",
+aiH:"ИИ-ассистент Tandis",aiNote:"Ассистент отвечает по базе знаний Tandis, рассказывает об услугах и записывает к мастеру. В демо ответы примерные.",ph:"Напишите вопрос",
+addr1:"Улица Шотемура, 71/1а",addr2:"1 этаж, Душанбе, ежедневно 08:00–24:00",free:"Свободное время на ",
+cols:[["Барбершоп",["Мужская стрижка","Детская стрижка","Выезд мастера на дом"]],["Косметология",["Чистка лица","Пилинги","Лазерная косметология","Инъекционные процедуры"]],["Уход",["Массаж лица","Ногтевой сервис","Дерматолог и трихолог"]]],
+svc:["Стрижка","Косметолог","Массаж лица","Маникюр"],
+wd:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],mo:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],today:"Сегодня",tomorrow:"Завтра",
+pickSlot:"Сначала выберите свободное время.",ok:function(s,d,t){return "Готово, вы записаны: "+s+", "+d+", "+t+". Это демо, в рабочей версии запись придёт администратору Tandis, а клиенту напоминание."},
+hello:"Здравствуйте! Я ассистент Tandis. Спросите про услуги, время работы или запись.",
+qa:[[/(час|время|работа|откры|полноч|поздно|22|23|ночь)/i,"Tandis работает каждый день с 08:00 до 24:00. Можно прийти и поздно вечером, подскажу свободное время и запишу."],
+[/(дом|выезд)/i,"Да, мастер может приехать на дом. Напишите удобный день, и администратор уточнит время и цену."],
+[/(цен|стоим|сколько)/i,"Цены появятся из прайса Tandis. В рабочей версии ассистент сразу назовёт точную цену услуги."],
+[/(адрес|где|наход|доехать)/i,"Улица Шотемура, 71/1а, 1 этаж. Рядом остановка «Стадион Спартак»."],
+[/(чистк|пилинг|кож|лазер|косметол|инъек)/i,"В Tandis есть косметолог: чистка лица, пилинги, лазерная косметология и инъекционные процедуры. Могу записать на консультацию."],
+[/(маникюр|ногт)/i,"Да, в Tandis делают маникюр. Выберите в записи услугу «Маникюр» и свободное время."],
+[/(дет|ребён|сын)/i,"Да, есть детская стрижка. Выберите «Стрижка» и удобное время."],
+[/(оплат|карт|налич)/i,"Можно оплатить наличными или электронным кошельком."]],
+fallback:"Хороший вопрос. В рабочей версии я отвечу по базе знаний Tandis, а пока лучше уточнить у администратора: +992 004 04 60 60.",
+chips:["До скольки вы работаете?","Можно вызвать мастера на дом?","Есть чистка лица?"]},
+en:{demo:"Demo website for Tandis. Prepared by Alden studio from public information.",n1:"Services",n2:"Booking",n3:"Questions",n4:"Contacts",cta:"Book now",cta2:"Book online",
+h1:"Haircuts and skin care. Open every day until&nbsp;midnight",lead:"Barbershop, cosmetologist and manicure in one place on Shotemur street. Choose a service and a free time, booking takes a minute.",hours:"Every day 08:00 to 24:00",
+svcH:"Services",svcSub:"Prices will come from the Tandis price list.",bookH:"Booking",bookSub:"Choose a service, a day and a free time.",go:"Confirm booking",
+aiH:"Tandis AI assistant",aiNote:"The assistant answers from the Tandis knowledge base, explains services and books you in. Answers in this demo are examples.",ph:"Type your question",
+addr1:"71/1a Shotemur street",addr2:"Ground floor, Dushanbe, every day 08:00–24:00",free:"Free time on ",
+cols:[["Barbershop",["Men's haircut","Kids' haircut","Barber home visit"]],["Cosmetology",["Facial cleansing","Peels","Laser cosmetology","Injection procedures"]],["Care",["Face massage","Nail service","Dermatologist and trichologist"]]],
+svc:["Haircut","Cosmetologist","Face massage","Manicure"],
+wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mo:["January","February","March","April","May","June","July","August","September","October","November","December"],today:"Today",tomorrow:"Tomorrow",
+pickSlot:"Please choose a free time first.",ok:function(s,d,t){return "Done, you are booked: "+s+", "+d+", "+t+". This is a demo, in the real version the booking goes to the Tandis administrator and the client gets a reminder."},
+hello:"Hello! I am the Tandis assistant. Ask me about services, opening hours or booking.",
+qa:[[/(hour|open|time|late|night|midnight)/i,"Tandis is open every day from 08:00 to 24:00. You can come late in the evening too, I will find a free time and book you."],
+[/(home|visit)/i,"Yes, a barber can come to your home. Tell us a convenient day and the administrator will confirm the time and price."],
+[/(price|cost|how much)/i,"Prices will come from the Tandis price list. In the real version the assistant will name the exact price."],
+[/(where|address|location)/i,"71/1a Shotemur street, ground floor. The nearest stop is Spartak Stadium."],
+[/(facial|peel|skin|laser|cosmet|inject)/i,"Tandis has a cosmetologist: facial cleansing, peels, laser cosmetology and injection procedures. I can book a consultation."],
+[/(manicure|nail)/i,"Yes, Tandis does manicure. Choose Manicure in the booking form and a free time."],
+[/(kid|child|son)/i,"Yes, there are kids' haircuts. Choose Haircut and a convenient time."],
+[/(pay|card|cash)/i,"You can pay in cash or with an e-wallet."]],
+fallback:"Good question. In the real version I will answer from the Tandis knowledge base. For now please ask the administrator: +992 004 04 60 60.",
+chips:["What are your hours?","Can a barber come to my home?","Do you do facial cleansing?"]}};
+var L="ru",svc=0,day=0,slot=-1;
+var base=[["09:00","10:30","12:00","13:30","15:00","16:30","18:00","19:30","21:00","22:30"]];
+var busy=[[1,4,7],[0,3,5,8],[2,6]];
+function $(id){return document.getElementById(id)}
+function dateOf(i){var d=new Date();d.setDate(d.getDate()+i);return d}
+function dayName(i){var t=T[L],d=dateOf(i);var w=t.wd[d.getDay()];return (i==0?t.today:i==1?t.tomorrow:w.charAt(0).toUpperCase()+w.slice(1))}
+function dayFull(i){var t=T[L],d=dateOf(i);return L=="ru"?t.wd[d.getDay()]+", "+d.getDate()+" "+t.mo[d.getMonth()]:t.wd[d.getDay()]+", "+t.mo[d.getMonth()]+" "+d.getDate()}
+function render(){var t=T[L];document.documentElement.lang=L;
+document.querySelectorAll("[data-t]").forEach(function(e){var v=t[e.getAttribute("data-t")];if(typeof v=="string")e.innerHTML=v});
+document.querySelectorAll(".lang b").forEach(function(b){b.className=b.getAttribute("data-l")==L?"on":""});
+$("cols").innerHTML=t.cols.map(function(c){return "<div><h3>"+c[0]+"</h3>"+c[1].map(function(x){return "<p>"+x+"</p>"}).join("")+"</div>"}).join("");
+$("pick").innerHTML=t.svc.map(function(s,i){return "<b class='"+(i==svc?"on":"")+"' data-i='"+i+"'>"+s+"</b>"}).join("");
+$("days").innerHTML=[0,1,2].map(function(i){return "<b class='"+(i==day?"on":"")+"' data-d='"+i+"'>"+dayName(i)+"</b>"}).join("");
+$("dayLbl").textContent=t.free+dayFull(day);
+var now=new Date(),h=now.getHours()+now.getMinutes()/60;
+$("slots").innerHTML=base[0].map(function(s,i){var hh=parseInt(s)+parseInt(s.slice(3))/60;var off=busy[day].indexOf(i)>=0||(day==0&&hh<=h+0.5);return "<span class='"+(off?"off":(i==slot?"on":""))+"' data-s='"+i+"'>"+s+"</span>"}).join("");
+$("inp").placeholder=t.ph;$("chips").innerHTML=t.chips.map(function(c){return "<b>"+c+"</b>"}).join("");
+if(!$("chat").childNodes.length||$("chat").getAttribute("data-l")!=L){$("chat").innerHTML="<div class='a'>"+t.hello+"</div>";$("chat").setAttribute("data-l",L)}}
+document.addEventListener("click",function(e){var x=e.target;
+if(x.matches(".lang b")){L=x.getAttribute("data-l");$("done").style.display="none";render()}
+else if(x.matches("#pick b")){svc=+x.getAttribute("data-i");render()}
+else if(x.matches("#days b")){day=+x.getAttribute("data-d");slot=-1;render()}
+else if(x.matches("#slots span:not(.off)")){slot=+x.getAttribute("data-s");render()}
+else if(x.id=="go"){var t=T[L],d=$("done");d.style.display="block";d.textContent=slot<0?t.pickSlot:t.ok(t.svc[svc],dayFull(day),base[0][slot])}
+else if(x.matches("#chips b")){ask(x.textContent)}
+else if(x.id=="send"){ask($("inp").value)}});
+$("inp").addEventListener("keydown",function(e){if(e.key=="Enter")ask(this.value)});
+function ask(q){q=(q||"").trim();if(!q)return;var t=T[L],c=$("chat");c.insertAdjacentHTML("beforeend","<div class='q'></div>");c.lastChild.textContent=q;$("inp").value="";
+var a=t.fallback;for(var i=0;i<t.qa.length;i++){if(t.qa[i][0].test(q)){a=t.qa[i][1];break}}
+setTimeout(function(){c.insertAdjacentHTML("beforeend","<div class='a'>"+a+"</div>");c.scrollTop=c.scrollHeight},450)}
+render();
+</script></body></html>
